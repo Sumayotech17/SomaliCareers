@@ -1,0 +1,6 @@
+{
+  "name": "SomaliCareers",
+  "description": "Find jobs in Mogadishu, Hargeisa, Kismayo, Baidoa, Garowe, and remote roles across Somalia. Simple, fast job board for young Somali talent and employers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

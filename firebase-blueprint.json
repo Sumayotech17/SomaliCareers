@@ -1,0 +1,651 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public-safe user account profile without PII (email/phone stored separately in private/contact).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["seeker", "employer"]
+        },
+        "city": {
+          "type": "string",
+          "enum": ["Mogadishu", "Hargeisa", "Kismayo", "Baidoa", "Garowe", "Remote"]
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "skills": {
+          "type": "array",
+          "description": "Bounded list of up to 10 skill strings."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["entry", "mid", "senior"]
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["high-school", "diploma", "bachelor", "master"]
+        },
+        "isSuspended": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "accountType", "city", "isSuspended", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII and private alert preferences for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "hasCv": {
+          "type": "boolean"
+        },
+        "cvFileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "alertEnabled": {
+          "type": "boolean"
+        },
+        "alertCity": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "alertCategory": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "hasCv", "alertEnabled", "updatedAt"]
+    },
+    "ProtectedCv": {
+      "title": "ProtectedCv",
+      "description": "Protected PDF CV binary encoded as base64, accessible only to owner, applied employers with grant, and admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["application/pdf"]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "dataBase64": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 760000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "sizeBytes", "dataBase64", "updatedAt"]
+    },
+    "CvGrant": {
+      "title": "CvGrant",
+      "description": "Access grant allowing an employer to download a specific applicant's CV.",
+      "type": "object",
+      "properties": {
+        "employerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seekerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["employerId", "seekerId", "jobId", "createdAt"]
+    },
+    "CompanyProfile": {
+      "title": "CompanyProfile",
+      "description": "Employer company profile with optional compressed logo and admin-controlled verification flag.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "enum": ["Mogadishu", "Hargeisa", "Kismayo", "Baidoa", "Garowe", "Remote"]
+        },
+        "industry": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 180000
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "city", "verified", "createdAt", "updatedAt"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Job posting created by an employer or admin with moderation, expiration, and advanced filters.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "companyVerified": {
+          "type": "boolean"
+        },
+        "companyLogo": {
+          "type": "string",
+          "maxLength": 180000
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "titleSo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["it", "ngo", "education", "health", "finance", "engineering", "sales", "admin"]
+        },
+        "city": {
+          "type": "string",
+          "enum": ["Mogadishu", "Hargeisa", "Kismayo", "Baidoa", "Garowe", "Remote"]
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["on-site", "hybrid", "remote"]
+        },
+        "jobType": {
+          "type": "string",
+          "enum": ["Full-time", "Part-time", "Contract"]
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["entry", "mid", "senior"]
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["high-school", "diploma", "bachelor", "master"]
+        },
+        "salaryMin": {
+          "type": "number"
+        },
+        "salaryMax": {
+          "type": "number"
+        },
+        "salaryDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "descriptionSo": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "requirements": {
+          "type": "array"
+        },
+        "requirementsSo": {
+          "type": "array"
+        },
+        "howToApply": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "howToApplySo": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deadline": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "closed", "expired"]
+        },
+        "reportCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "employerId",
+        "companyName",
+        "companyVerified",
+        "title",
+        "titleSo",
+        "category",
+        "city",
+        "workMode",
+        "jobType",
+        "experienceLevel",
+        "educationLevel",
+        "salaryMin",
+        "salaryMax",
+        "salaryDisplay",
+        "description",
+        "descriptionSo",
+        "requirements",
+        "requirementsSo",
+        "howToApply",
+        "howToApplySo",
+        "whatsapp",
+        "email",
+        "deadline",
+        "featured",
+        "approvalStatus",
+        "status",
+        "reportCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Application submitted by a job seeker for a specific job.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seekerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seekerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "seekerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "seekerPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "coverNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "hasCv": {
+          "type": "boolean"
+        },
+        "cvFileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "shortlisted", "rejected"]
+        },
+        "employerNotes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "jobId",
+        "employerId",
+        "seekerId",
+        "seekerName",
+        "seekerEmail",
+        "coverNote",
+        "hasCv",
+        "jobTitle",
+        "companyName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "Bookmark record linking a user to a saved job listing.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "jobId", "createdAt"]
+    },
+    "JobReport": {
+      "title": "JobReport",
+      "description": "User-submitted report flagging a fake, scam, expired, or suspicious job.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["fake", "scam", "expired", "duplicate", "other"]
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["jobId", "jobTitle", "companyName", "reporterId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for application updates, employer alerts, and new matching jobs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["application_status", "new_application", "job_alert", "system"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "titleSo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "messageSo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "jobId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "type", "title", "titleSo", "message", "messageSo", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Admin role directory entries."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Public-safe user profile without PII."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "PII and alert settings strictly private to the owner and admins."
+    },
+    "/cvs/{seekerId}": {
+      "schema": { "$ref": "#/entities/ProtectedCv" },
+      "description": "Protected PDF CV document accessible only to owner, granted employers, and admins."
+    },
+    "/cvGrants/{grantId}": {
+      "schema": { "$ref": "#/entities/CvGrant" },
+      "description": "Employer access grant created when a seeker applies to an employer's job."
+    },
+    "/companies/{employerId}": {
+      "schema": { "$ref": "#/entities/CompanyProfile" },
+      "description": "Employer company profile and verification flag."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobListing" },
+      "description": "Marketplace job listings."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications submitted by seekers."
+    },
+    "/savedJobs/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Bookmarked jobs per user."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/JobReport" },
+      "description": "Fake or suspicious job reports."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app notifications per user."
+    }
+  }
+}
